@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual Allnexa — tokens de design.
+ * Usar sempre estes nomes (ex.: bg-ink, text-gold-dark, border-line)
+ * em vez de cores hexadecimais soltas nos componentes.
+ */
+@theme {
+  /* Preto suave: texto principal e botões primários */
+  --color-ink: #1f2937;
+  /* Bege dourado: logótipo, ícones, contornos, botões com texto preto.
+     Não usar para texto pequeno sobre fundo claro (contraste 3,1:1). */
+  --color-gold: #b38a61;
+  /* Bege dourado escurecido: texto dourado pequeno (contraste ≥ 4,7:1). */
+  --color-gold-dark: #8a6643;
+  /* Bege claro: fundos de secção */
+  --color-sand: #f8f6f2;
+  /* Cinzento claro: linhas e contornos */
+  --color-line: #e5e7eb;
+  /* Cinzento escuro: texto secundário sobre branco */
+  --color-muted: #6b7280;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 2px;
+}

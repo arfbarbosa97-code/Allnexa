@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form-field";
 import type { Category, Location } from "@/lib/data/types";
@@ -17,6 +17,8 @@ export function QuoteForm({
   defaultCategory?: string;
 }) {
   const [submitted, setSubmitted] = useState<string | null>(null);
+  // IDs únicos: as páginas escondidas pelo Next.js continuam no DOM.
+  const uid = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,8 +42,8 @@ export function QuoteForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="orc-categoria" label="Categoria">
-          <Select id="orc-categoria" name="categoria" required defaultValue={defaultCategory}>
+        <Field id={`${uid}-categoria`} label="Categoria">
+          <Select id={`${uid}-categoria`} name="categoria" required defaultValue={defaultCategory}>
             <option value="" disabled>
               Seleciona uma categoria
             </option>
@@ -52,8 +54,8 @@ export function QuoteForm({
             ))}
           </Select>
         </Field>
-        <Field id="orc-local" label="Localização">
-          <Select id="orc-local" name="local" required defaultValue="">
+        <Field id={`${uid}-local`} label="Localização">
+          <Select id={`${uid}-local`} name="local" required defaultValue="">
             <option value="" disabled>
               Seleciona o distrito ou região
             </option>
@@ -67,36 +69,36 @@ export function QuoteForm({
       </div>
 
       <Field
-        id="orc-descricao"
+        id={`${uid}-descricao`}
         label="Descreve o que precisas"
         hint="Inclui detalhes úteis: dimensões, quantidade, preferências, etc. (mínimo 20 caracteres)"
       >
         <Textarea
-          id="orc-descricao"
+          id={`${uid}-descricao`}
           name="descricao"
           required
           minLength={20}
           maxLength={2000}
-          aria-describedby="orc-descricao-hint"
+          aria-describedby={`${uid}-descricao-hint`}
           placeholder="Ex.: Preciso de uma limpeza profunda num apartamento T2 antes de uma mudança."
         />
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="orc-data" label="Data pretendida (opcional)">
-          <Input id="orc-data" name="data" type="date" />
+        <Field id={`${uid}-data`} label="Data pretendida (opcional)">
+          <Input id={`${uid}-data`} name="data" type="date" />
         </Field>
-        <Field id="orc-orcamento" label="Orçamento máximo em € (opcional)">
-          <Input id="orc-orcamento" name="orcamento" type="number" inputMode="numeric" min={0} step={1} placeholder="Ex.: 150" />
+        <Field id={`${uid}-orcamento`} label="Orçamento máximo em € (opcional)">
+          <Input id={`${uid}-orcamento`} name="orcamento" type="number" inputMode="numeric" min={0} step={1} placeholder="Ex.: 150" />
         </Field>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="orc-nome" label="Nome">
-          <Input id="orc-nome" name="nome" required autoComplete="name" maxLength={80} />
+        <Field id={`${uid}-nome`} label="Nome">
+          <Input id={`${uid}-nome`} name="nome" required autoComplete="name" maxLength={80} />
         </Field>
-        <Field id="orc-email" label="Email">
-          <Input id="orc-email" name="email" type="email" required autoComplete="email" maxLength={120} />
+        <Field id={`${uid}-email`} label="Email">
+          <Input id={`${uid}-email`} name="email" type="email" required autoComplete="email" maxLength={120} />
         </Field>
       </div>
 

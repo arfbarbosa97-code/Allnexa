@@ -43,3 +43,16 @@ describe("QuoteForm (demonstração)", () => {
     expect(status).toHaveTextContent(/nenhum dado foi enviado/i);
   });
 });
+
+describe("formulários reagem a mudanças de parâmetros", () => {
+  it("QuoteForm com nova chave mostra a nova categoria", () => {
+    const { rerender } = render(
+      <QuoteForm key="eventos" categories={categories} locations={locations} defaultCategory="eventos" />,
+    );
+    expect(screen.getByLabelText("Categoria")).toHaveValue("eventos");
+    rerender(
+      <QuoteForm key="saude" categories={categories} locations={locations} defaultCategory="saude" />,
+    );
+    expect(screen.getByLabelText("Categoria")).toHaveValue("saude");
+  });
+});

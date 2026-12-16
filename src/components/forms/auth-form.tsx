@@ -2,7 +2,7 @@
 
 import { Building2, User } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form-field";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,8 @@ export function AuthForm({
   const [submitted, setSubmitted] = useState(false);
   const [type, setType] = useState<AccountType>(defaultType);
   const isRegister = mode === "registar";
+  // IDs únicos: as páginas escondidas pelo Next.js continuam no DOM.
+  const uid = useId();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,7 +72,7 @@ export function AuthForm({
               >
                 <input
                   type="radio"
-                  name="tipo"
+                  name={`${uid}-tipo`}
                   value={value}
                   checked={type === value}
                   onChange={() => setType(value)}
@@ -88,28 +90,28 @@ export function AuthForm({
       )}
 
       {isRegister && (
-        <Field id="auth-nome" label={type === "business" ? "Nome do negócio ou profissional" : "Nome"}>
-          <Input id="auth-nome" name="nome" required autoComplete={type === "business" ? "organization" : "name"} maxLength={80} />
+        <Field id={`${uid}-nome`} label={type === "business" ? "Nome do negócio ou profissional" : "Nome"}>
+          <Input id={`${uid}-nome`} name="nome" required autoComplete={type === "business" ? "organization" : "name"} maxLength={80} />
         </Field>
       )}
 
-      <Field id="auth-email" label="Email">
-        <Input id="auth-email" name="email" type="email" required autoComplete="email" maxLength={120} />
+      <Field id={`${uid}-email`} label="Email">
+        <Input id={`${uid}-email`} name="email" type="email" required autoComplete="email" maxLength={120} />
       </Field>
 
       <Field
-        id="auth-password"
+        id={`${uid}-password`}
         label="Palavra-passe"
         hint={isRegister ? "Mínimo de 8 caracteres." : undefined}
       >
         <Input
-          id="auth-password"
+          id={`${uid}-password`}
           name="password"
           type="password"
           required
           minLength={8}
           autoComplete={isRegister ? "new-password" : "current-password"}
-          aria-describedby={isRegister ? "auth-password-hint" : undefined}
+          aria-describedby={isRegister ? `${uid}-password-hint` : undefined}
         />
       </Field>
 

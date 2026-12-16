@@ -13,12 +13,15 @@ export function SearchBar({
   defaultQuery = "",
   defaultLocation = "",
   category,
+  idPrefix,
   className,
 }: {
   locations: Location[];
   defaultQuery?: string;
   defaultLocation?: string;
   category?: string;
+  /** Prefixo único por página (as páginas escondidas continuam no DOM). */
+  idPrefix: string;
   className?: string;
 }) {
   return (
@@ -32,7 +35,7 @@ export function SearchBar({
       )}
     >
       <div className="relative flex-1">
-        <label htmlFor="pesquisa-q" className="sr-only">
+        <label htmlFor={`${idPrefix}-q`} className="sr-only">
           O que procuras?
         </label>
         <Search
@@ -40,7 +43,7 @@ export function SearchBar({
           aria-hidden="true"
         />
         <input
-          id="pesquisa-q"
+          id={`${idPrefix}-q`}
           name="q"
           type="search"
           defaultValue={defaultQuery}
@@ -52,7 +55,7 @@ export function SearchBar({
       </div>
 
       <div className="relative md:w-64 md:border-l md:border-line">
-        <label htmlFor="pesquisa-local" className="sr-only">
+        <label htmlFor={`${idPrefix}-local`} className="sr-only">
           Localização
         </label>
         <MapPin
@@ -60,7 +63,7 @@ export function SearchBar({
           aria-hidden="true"
         />
         <select
-          id="pesquisa-local"
+          id={`${idPrefix}-local`}
           name="local"
           defaultValue={defaultLocation}
           className="h-12 w-full appearance-auto rounded-full bg-transparent pl-12 pr-4 text-sm text-ink md:text-base"

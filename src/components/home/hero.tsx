@@ -39,7 +39,7 @@ export function Hero({ locations }: { locations: Location[] }) {
         </div>
 
         <div className="mx-auto mt-10 max-w-4xl">
-          <SearchBar locations={locations} />
+          <SearchBar locations={locations} idPrefix="inicio-pesquisa" />
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
             <span className="text-muted">Populares:</span>
             {popular.map((item) => (

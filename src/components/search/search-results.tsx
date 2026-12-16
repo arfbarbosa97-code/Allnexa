@@ -58,6 +58,7 @@ export async function SearchResults({
       <SearchBar
         key={`${filters.query ?? ""}|${filters.location ?? ""}|${filters.category ?? ""}`}
         locations={locations}
+        idPrefix="resultados-pesquisa"
         defaultQuery={filters.query}
         defaultLocation={filters.location}
         category={filters.category}

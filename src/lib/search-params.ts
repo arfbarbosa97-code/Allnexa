@@ -22,8 +22,3 @@ export function parseSearchFilters(params: RawParams): SearchFilters {
     category: getCategoryBySlug(category) ? category : undefined,
   };
 }
-
-/** Lê um único valor de texto de um parâmetro do URL. */
-export function readParam(params: RawParams, key: string): string {
-  return first(params[key]);
-}

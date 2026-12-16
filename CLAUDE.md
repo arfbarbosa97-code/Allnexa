@@ -42,10 +42,15 @@
 
 - Next.js 16 App Router com `cacheComponents` + `partialPrefetching` ativos. Consequências:
   - Ler `searchParams`, `cookies()`, `headers()` ou dados dinâmicos **dentro de `<Suspense>`**
-    (ver `src/app/(site)/pesquisa/page.tsx` e `registar/page.tsx`).
+    (ver `src/app/(site)/pesquisa/page.tsx`).
+  - Valores iniciais de formulários vindos do URL: ler no browser com `useSearchParams` e dar
+    uma `key` ao formulário (ver `src/components/forms/url-forms.tsx`); caso contrário, uma página
+    reaproveitada mostra valores antigos.
   - Não usar `new Date()`/`Date.now()` em Server Components fora de Suspense/`use cache`.
   - Componentes ficam montados (React `<Activity>`) entre navegações: estado de menus e
     formulários pode persistir; fechar menus no clique dos links.
+  - As páginas escondidas continuam no DOM: **nunca usar IDs fixos em campos**. Usar `useId()`
+    em Client Components ou um prefixo único por página (ex.: `idPrefix` do `SearchBar`).
 - Ler a documentação em `node_modules/next/dist/docs/` antes de usar APIs do Next.js.
 - Server Components por omissão; `"use client"` só onde há interatividade
   (`mobile-menu`, `forms/*`).
